@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mi Biblia</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Mi Biblia">
+<meta name="theme-color" content="#5a2e1f">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="icon" href="icon.png">
+<style>
+  :root{
+    --bg:#f7f1e6; --card:#fffdf8; --ink:#2b1d16; --muted:#7a6a5e;
+    --brown:#5a2e1f; --gold:#c99a3f; --gold-soft:#f2e3bf; --line:#e8dcc7;
+    --green:#4f7a4a; --orange:#d98a2b;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{
+    background:var(--bg); color:var(--ink);
+    font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+    padding-bottom:calc(84px + env(safe-area-inset-bottom));
+    -webkit-tap-highlight-color:transparent;
+  }
+  header{background:var(--brown);color:#fff;padding:calc(16px + env(safe-area-inset-top)) 20px 18px}
+  header small{color:var(--gold-soft);letter-spacing:.12em;text-transform:uppercase;font-size:12px}
+  header h1{margin:2px 0 0;font-family:Georgia,"Times New Roman",serif;font-weight:normal;font-size:27px}
+  main{max-width:640px;margin:0 auto;padding:16px}
+  .view{display:none}
+  .view.on{display:block}
+  .serif{font-family:Georgia,"Times New Roman",serif}
+
+  .today{background:var(--card);border:2px solid var(--gold);border-radius:16px;padding:16px;margin-bottom:16px;display:flex;gap:14px;align-items:center}
+  .lbl{font-size:12px;text-transform:uppercase;letter-spacing:.1em;color:var(--gold);font-weight:600}
+  .today .ref{font-family:Georgia,serif;font-size:24px;margin:2px 0}
+  .today .sub{font-size:14px;color:var(--muted)}
+  .dot{flex:none;width:44px;height:44px;border-radius:50%;border:2px solid var(--gold);background:transparent;display:grid;place-items:center;color:#fff;font-size:20px;cursor:pointer;padding:0}
+  .dot.done{background:var(--green);border-color:var(--green)}
+  .grow{flex:1;min-width:0}
+
+  .stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px}
+  .stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+  .stat b{display:block;font-family:Georgia,serif;font-weight:normal;font-size:22px}
+  .stat span{font-size:13px;color:var(--muted)}
+  .bar{height:6px;background:var(--line);border-radius:99px;overflow:hidden;margin-top:8px}
+  .bar i{display:block;height:100%;background:var(--gold)}
+
+  .cal{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px}
+  .calhead{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+  .calhead b{font-family:Georgia,serif;font-weight:normal;font-size:19px;text-transform:capitalize}
+  .nav{background:none;border:0;font-size:24px;color:var(--brown);padding:2px 12px;cursor:pointer}
+  .grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}
+  .wd{font-size:12px;color:var(--muted);padding-bottom:4px}
+  .d{aspect-ratio:1;display:grid;place-items:center;border-radius:50%;font-size:15px;cursor:pointer;border:2px solid transparent}
+  .d.out{color:#cbbfae;cursor:default}
+  .d.read{background:var(--green);color:#fff}
+  .d.pend{background:var(--orange);color:#fff}
+  .d.now{border-color:var(--gold);font-weight:700}
+  .d.sel{outline:2px solid var(--brown);outline-offset:1px}
+  .legend{display:flex;gap:14px;font-size:12px;color:var(--muted);margin-top:10px;flex-wrap:wrap}
+  .legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:4px;vertical-align:-1px}
+  .pick{display:flex;gap:12px;align-items:center;border-top:1px dashed var(--line);margin-top:12px;padding-top:12px}
+  .pick .dot{width:36px;height:36px;font-size:16px}
+  .pick .when{font-size:13px;color:var(--muted)}
+  .pick .what{font-weight:600}
+
+  h2{font-family:Georgia,serif;font-weight:normal;font-size:20px;margin:22px 4px 10px;color:var(--brown)}
+  .pending{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:4px 14px}
+  .prow{display:flex;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+  .prow:last-child{border-bottom:0}
+  .prow .dot{width:32px;height:32px;font-size:14px;border-color:var(--orange)}
+  .empty{color:var(--muted);font-size:14px;padding:10px 0}
+  .note{font-size:13px;color:var(--muted);margin:16px 4px 0}
+
+  .qday{font-size:12px;text-transform:uppercase;letter-spacing:.1em;color:var(--gold);font-weight:600;margin:22px 4px 8px}
+  .qday:first-child{margin-top:4px}
+  .qa{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin-bottom:12px}
+  .meta{display:flex;justify-content:space-between;gap:8px;font-size:12px;color:var(--muted);margin-bottom:6px}
+  .meta .ref{color:var(--brown);font-weight:600}
+  .qa h3{margin:0 0 10px;font-size:17px;line-height:1.35}
+  .ans{font-family:Georgia,"Times New Roman",serif;font-size:16.5px;line-height:1.65;border-top:1px solid var(--line);padding-top:10px}
+  .ans p{margin:0 0 10px}
+  .ans ul,.ans ol{margin:0 0 10px;padding-left:22px}
+  .ans li{margin-bottom:4px}
+  .ans p:last-child,.ans ul:last-child,.ans ol:last-child{margin-bottom:0}
+  .ans b{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;font-size:15.5px}
+
+  .tabs{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);display:flex;padding-bottom:env(safe-area-inset-bottom);z-index:5}
+  .tab{flex:1;background:none;border:0;padding:10px 0 8px;font:inherit;font-size:12px;color:var(--muted);cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px}
+  .tab svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  .tab.on{color:var(--brown);font-weight:600}
+</style>
+</head>
+<body>
+<header>
+  <small>Nueva Traducción Viviente</small>
+  <h1 id="title">Mi lectura</h1>
+</header>
+
+<main>
+  <!-- ===================== CALENDARIO ===================== -->
+  <section class="view on" id="v-cal">
+    <div class="today">
+      <div class="grow">
+        <div class="lbl" id="todayLbl">Hoy</div>
+        <div class="ref" id="todayRef"></div>
+        <div class="sub" id="todaySub"></div>
+      </div>
+      <button class="dot" id="todayDot" aria-label="Marcar leído"></button>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><b id="stDays">0</b><span>días leídos</span></div>
+      <div class="stat"><b id="stChap">0</b><span>de 1189 capítulos</span><div class="bar"><i id="stBar"></i></div></div>
+    </div>
+
+    <div class="cal">
+      <div class="calhead">
+        <button class="nav" id="prev" aria-label="Mes anterior">‹</button>
+        <b id="month"></b>
+        <button class="nav" id="next" aria-label="Mes siguiente">›</button>
+      </div>
+      <div class="grid" id="grid"></div>
+      <div class="legend">
+        <span><i style="background:var(--green)"></i>Leído</span>
+        <span><i style="background:var(--orange)"></i>Pendiente</span>
+        <span><i style="border:2px solid var(--gold)"></i>Hoy</span>
+      </div>
+      <div class="pick" id="pick"></div>
+    </div>
+
+    <h2>Pendientes</h2>
+    <div class="pending" id="pending"></div>
+
+    <p class="note">Orden de lectura: primero la historia de Jesús (Marcos, Juan), después cómo siguieron sus seguidores (Hechos), el comienzo de todo (Génesis) y de ahí se alternan libros del Antiguo y el Nuevo Testamento hasta terminar con Apocalipsis. Tocá un día del calendario para ver qué te toca o marcarlo.</p>
+  </section>
+
+  <!-- ===================== PREGUNTAS ===================== -->
+  <section class="view" id="v-qa"><div id="qaList"></div></section>
+</main>
+
+<nav class="tabs">
+  <button class="tab on" data-v="v-cal" data-t="Mi lectura">
+    <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg>Calendario
+  </button>
+  <button class="tab" data-v="v-qa" data-t="Mis preguntas">
+    <svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/><path d="M10 9.2a2 2 0 1 1 2.6 1.9c-.4.2-.6.5-.6.9v.3M12 14h.01"/></svg>Mis preguntas
+  </button>
+</nav>
+
+<script>
+/* ============================================================
+   PREGUNTAS Y RESPUESTAS
+   Para agregar una nueva, se suma un bloque al final de la lista.
+   ============================================================ */
+const PREGUNTAS = [
+{
+  fecha: "2026-11-26T11:06",
+  ref: "Para empezar",
+  q: "¿Qué es la Biblia, de qué se trata, se lee desde el principio y es la Biblia correcta para arrancar?",
+  a: `
+<p>La Biblia no es un libro: es <b>una biblioteca</b> de <b>66 libritos</b>, escritos por unas 40 personas a lo largo de más de 1000 años, originalmente en hebreo, arameo y griego.</p>
+<p>Tiene dos partes:</p>
+<ul>
+<li><b>Antiguo Testamento:</b> lo que pasó antes de Jesús. La creación según la Biblia y la historia del pueblo de Israel con Dios.</li>
+<li><b>Nuevo Testamento:</b> la vida de Jesús y lo que hicieron sus seguidores después.</li>
+</ul>
+<p>Hay de todo, como en una biblioteca: historias (Génesis, Éxodo), poesías y canciones (Salmos), consejos de vida (Proverbios), mensajes de profetas (Isaías), biografías de Jesús llamadas Evangelios (Mateo, Marcos, Lucas, Juan) y cartas de los primeros cristianos (Romanos, Corintios). Para los creyentes, Dios inspiró a quienes la escribieron; para los historiadores es además un conjunto de textos antiguos muy importantes.</p>
+<p><b>No hace falta leerla desde el principio.</b> Para empezar conviene un Evangelio corto como Marcos, después Juan, Hechos y Génesis.</p>
+<p><b>Cómo se busca:</b> Juan 3:16 = libro de Juan, capítulo 3 (número grande), versículo 16 (número chiquito). Las palabras en rojo son las que dijo Jesús.</p>
+<p><b>Tu Biblia (NTV) es muy buena para arrancar:</b> está en español actual y fácil. Es una Biblia evangélica de 66 libros; las católicas tienen 73 porque suman algunos libros al Antiguo Testamento, como Tobías y Macabeos. El resto es lo mismo.</p>
+<p>No hace falta leer nada antes. Un capítulo o dos por día, sin apuro, y si algo no se entiende, anotalo y seguí.</p>`
+},
+{
+  fecha: "2026-11-27T14:18",
+  ref: "Cómo ubicarse",
+  q: "¿Ahí se encuentran los capítulos que me dijiste? ¿Los números 1, 2, 3, 4?",
+  a: `
+<p>Los números grandes son <b>capítulos</b>, pero en la foto estabas en <b>Mateo</b>, no en Marcos. Arriba de cada página dice en qué libro estás.</p>
+<ul>
+<li><b>Números grandes:</b> capítulos.</li>
+<li><b>Números chiquitos dentro del texto:</b> versículos.</li>
+<li><b>Número de arriba al centro:</b> la página.</li>
+</ul>
+<p>Mateo es el primer libro del Nuevo Testamento y <b>Marcos viene justo después</b>. Pasá hojas hasta que el título de arriba diga "MARCOS" y busques el número grande 1.</p>
+<p>Si lo que leíste te sonó parecido (Juan el Bautista, el bautismo de Jesús), no es casualidad: Mateo, Marcos, Lucas y Juan cuentan la misma historia, cada uno a su manera.</p>`
+},
+{
+  fecha: "2026-11-27T14:28",
+  ref: "Marcos 1:12-13",
+  q: "\"El Espíritu lo impulsó a ir al desierto, donde Jesús fue tentado por Satanás durante cuarenta días.\" ¿Por qué va donde el Espíritu le dice y aparece Satanás?",
+  a: `
+<p><b>"El Espíritu"</b> es el Espíritu Santo, que en la lectura cristiana es Dios mismo. Justo antes, en el bautismo, baja sobre Jesús, y lo primero que hace después es llevarlo al desierto.</p>
+<p><b>"Tentar"</b> acá significa <b>poner a prueba</b>: Satanás intenta convencer a Jesús de hacer las cosas a su manera en vez de seguir a Dios.</p>
+<p>¿Por qué Dios lo lleva ahí? Los cristianos suelen dar tres razones:</p>
+<ol>
+<li><b>Es una preparación,</b> como un entrenamiento antes de empezar su misión.</li>
+<li><b>Repite una historia vieja con otro final.</b> Israel pasó 40 años en el desierto y falló muchas veces; Jesús pasa 40 días y no falla. En la Biblia el 40 suele marcar un tiempo de prueba.</li>
+<li><b>Muestra que Jesús era humano de verdad:</b> tuvo hambre, estaba solo y fue tentado, pero eligió bien.</li>
+</ol>
+<p>Dios no es el que tienta: <b>permite la prueba</b>, y Satanás es quien tienta. Las tres tentaciones en detalle están en Mateo 4:1-11, donde Jesús responde cada vez con una frase de las Escrituras.</p>`
+},
+{
+  fecha: "2026-11-27T14:42",
+  ref: "El pecado",
+  q: "¿Por qué Jesús está tan empecinado con pecar y no pecar? ¿Por qué es tan importante aceptar los pecados y creer en ellos?",
+  a: `
+<p>En la Biblia, el pecado es lo que <b>rompe la relación</b> entre las personas y Dios, y entre las personas entre sí.</p>
+<p>En griego, la palabra original significa <b>"errar al blanco"</b>. No es solo romper reglas: es vivir apuntando a otro lado de lo que Dios quiere, como mentir, ser egoísta o lastimar a otros. Para la Biblia, a todos nos pasa.</p>
+<p>No se trata de <i>aceptar</i> los pecados ni de <i>creer en ellos</i>, sino de:</p>
+<ol>
+<li><b>Reconocerlos:</b> darte cuenta de que te equivocaste.</li>
+<li><b>Arrepentirte:</b> querer cambiar y volver a Dios.</li>
+<li><b>Creer en la Buena Noticia:</b> que Dios perdona.</li>
+</ol>
+<p>El mensaje de Jesús no es "sos malo", sino "podés ser perdonado y empezar de nuevo". Por eso a esos libros se los llama <i>Evangelios</i>, "buena noticia". Sin el problema, el pecado, la solución, el perdón, no tendría sentido. En Marcos 2:17 Jesús dice que vino para los enfermos, no para los sanos.</p>
+<p>Esta es la mirada cristiana; otras religiones y la filosofía entienden el mal y la culpa de otras maneras.</p>`
+},
+{
+  fecha: "2026-11-27T14:49",
+  ref: "Marcos 2:1-12",
+  q: "¿Por qué un paralítico debería pedir perdón por sus pecados, si tal vez no decidió quedarse paralítico sino que la vida misma lo dejó así?",
+  a: `
+<p>Tenés razón en algo importante: <b>Jesús nunca dice que el paralítico esté así por culpa de sus pecados.</b></p>
+<p>En la historia, el paralítico no pide perdón; ni siquiera habla. Lo traen sus <b>amigos</b>, que lo bajan por el techo. Jesús ve la fe de ellos, le dice "tus pecados son perdonados" y recién después lo cura.</p>
+<p>¿Por qué perdona primero? Se suele leer así:</p>
+<ol>
+<li><b>Ve una necesidad más profunda.</b> Para la Biblia todos necesitamos perdón, no solo los enfermos. Primero le da eso y después también lo cura.</li>
+<li><b>Muestra quién es.</b> Los religiosos se escandalizan porque solo Dios puede perdonar. Jesús pregunta qué es más fácil decir, "te perdono" o "levantate y caminá", y lo cura para demostrar que tiene autoridad para perdonar.</li>
+</ol>
+<p>En esa época mucha gente creía que la enfermedad era castigo por pecar. En <b>Juan 9</b> le preguntan a Jesús si un ciego estaba así por sus pecados o los de sus padres, y responde que <b>por ninguno de los dos</b>. Tu intuición coincide con lo que enseña Jesús: la enfermedad no es un castigo.</p>`
+},
+{
+  fecha: "2026-11-27T14:55",
+  ref: "Marcos 2:27",
+  q: "¿El día de descanso es el domingo?",
+  a: `
+<p>No. En la Biblia es el <b>sábado</b>, el <i>Shabat</i>. Para los judíos va desde el viernes a la puesta del sol hasta el sábado a la puesta del sol.</p>
+<p>Viene de Génesis: Dios crea el mundo en seis días y <b>descansa el séptimo</b>. Después se convierte en uno de los Diez Mandamientos.</p>
+<p>Los cristianos se reúnen el domingo porque Jesús <b>resucitó un domingo</b>, "el primer día de la semana" (Marcos 16). Hay excepciones, como los adventistas, que siguen guardando el sábado.</p>
+<p>Cuando critican a Jesús por juntar espigas y curar en sábado, responde que <b>el sábado se hizo para ayudar a las personas, y no las personas para cumplir el sábado</b>.</p>`
+},
+{
+  fecha: "2026-11-27T14:56",
+  ref: "Marcos 2:27",
+  q: "Si descansa el séptimo día y el descanso es el sábado, ¿el sábado no es el día 6?",
+  a: `
+<p>La confusión viene de <b>en qué día empieza la semana</b>.</p>
+<ul>
+<li><b>En Argentina</b> solemos contar desde el lunes, entonces el sábado es el 6.</li>
+<li><b>En la Biblia</b>, igual que para los judíos, la semana <b>empieza el domingo</b>: domingo 1… <b>sábado 7</b>.</li>
+</ul>
+<p>Por eso el sábado es el séptimo día, y por eso Jesús resucitó "el primer día de la semana", el domingo. En portugués el lunes todavía se llama "segunda-feira", el segundo día.</p>`
+},
+{
+  fecha: "2026-12-01T12:00",
+  ref: "Marcos 1:34 · 3:11-12",
+  q: "Si Jesús les decía a los espíritus malignos que no dijeran que es el Hijo de Dios, ¿por qué era alabado y qué representaba para la gente hasta ese momento?",
+  a: `
+<p>Para la gente, Jesús era sobre todo un <b>maestro y sanador</b>. Lo seguían porque enseñaba con autoridad, curaba enfermos y expulsaba demonios, y muchos pensaban que era <b>un profeta</b>. Lo alababan por lo que <b>hacía</b>, no por un título.</p>
+<p>Él se llamaba a sí mismo <b>"el Hijo del Hombre"</b> (Marcos 2:10 y 2:28), una forma misteriosa de presentarse que viene del libro de Daniel.</p>
+<p>¿Por qué pedía silencio? A esto se lo llama el <b>"secreto mesiánico"</b>:</p>
+<ol>
+<li><b>Esperaban otro tipo de Mesías:</b> un líder que echara a los romanos por la fuerza. Lo iban a entender mal o querer hacerlo rey.</li>
+<li><b>Hubiera adelantado el conflicto</b> con las autoridades.</li>
+<li><b>No quería a los demonios como voceros.</b></li>
+<li><b>Quería que la gente lo descubriera</b> por lo que veía y oía.</li>
+</ol>
+<p>Se va revelando de a poco: en <b>Marcos 8</b> Pedro dice que es el Mesías, y aun así Jesús pide que no lo cuenten. En <b>Marcos 14</b>, en el juicio, dice abiertamente "<b>Yo soy</b>", y eso es lo que hace que lo condenen.</p>`
+},
+{
+  fecha: "2026-12-01T12:02",
+  ref: "Marcos 3:28-30",
+  q: "\"Todo el que blasfeme contra el Espíritu Santo jamás será perdonado.\" ¿Cómo sería un ejemplo de blasfemar contra el Espíritu Santo, al punto de que no se me perdone?",
+  a: `
+<p>Justo antes, los maestros religiosos vieron a Jesús liberar gente de demonios, algo claramente bueno, y dijeron que lo hacía <b>con el poder de Satanás</b>. El versículo 30 lo aclara: Jesús lo dice <i>porque</i> ellos decían que tenía un espíritu maligno.</p>
+<p><b>Qué sería:</b> no es decir una mala palabra contra Dios ni enojarse con él. Es ver la obra de Dios bien clara y <b>llamarla malvada a propósito</b>; cerrarse por completo y rechazar a Dios de forma consciente y sostenida.</p>
+<p><b>Por qué no se perdona:</b> no es que Dios tenga un límite. El versículo 28 dice que <b>todo</b> lo demás se perdona. El problema es que esa persona <b>rechaza al único que puede perdonarla</b>, como alguien que se ahoga y empuja el salvavidas una y otra vez.</p>
+<p>Lo que suelen decir pastores y sacerdotes: si te preocupa haberlo cometido, casi seguro que <b>no lo cometiste</b>. Que te importe es señal de que tu corazón no está cerrado a Dios.</p>`
+},
+];
+
+/* ============================================================
+   ORDEN DE LECTURA (2 capítulos por día)
+   ============================================================ */
+const LIBROS = [["Marcos",16],["Juan",21],["Hechos",28],["Génesis",50],["Lucas",24],["Éxodo",40],["Romanos",16],["Mateo",28],["Josué",24],["Jueces",21],["Rut",4],["1 Samuel",31],["2 Samuel",24],["Santiago",5],["Gálatas",6],["Efesios",6],["Filipenses",4],["Colosenses",4],["1 Reyes",22],["2 Reyes",25],["1 Corintios",16],["2 Corintios",13],["Esdras",10],["Nehemías",13],["Ester",10],["Job",42],["Salmos",150],["Proverbios",31],["Eclesiastés",12],["Cantares",8],["1 Tesalonicenses",5],["2 Tesalonicenses",3],["1 Timoteo",6],["2 Timoteo",4],["Tito",3],["Filemón",1],["Isaías",66],["Hebreos",13],["Levítico",27],["Números",36],["Deuteronomio",34],["1 Pedro",5],["2 Pedro",3],["Jeremías",52],["Lamentaciones",5],["1 Juan",5],["2 Juan",1],["3 Juan",1],["Judas",1],["Ezequiel",48],["Daniel",12],["Oseas",14],["Joel",3],["Amós",9],["Abdías",1],["Jonás",4],["Miqueas",7],["Nahúm",3],["Habacuc",3],["Sofonías",3],["Hageo",2],["Zacarías",14],["Malaquías",4],["1 Crónicas",29],["2 Crónicas",36],["Apocalipsis",22]];
+const CAPS = [];
+LIBROS.forEach(([l,n]) => { for (let c=1;c<=n;c++) CAPS.push([l,c]); });
+const TOTAL_DIAS = Math.ceil(CAPS.length/2);
+
+const INICIO = new Date(2026,10,29);            // 29 de noviembre de 2026
+const YA_LEIDOS = ["2026-11-29","2026-11-30"];  // Marcos 1-4
+
+const KEY = "miBiblia.leidos.v1";
+let leidos = null;
+try { leidos = JSON.parse(localStorage.getItem(KEY)); } catch(e) {}
+if (!leidos) { leidos = {}; YA_LEIDOS.forEach(k => leidos[k] = true); }
+function save(){ try { localStorage.setItem(KEY, JSON.stringify(leidos)); } catch(e) {} }
+
+const MESES = ["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
+const DIAS  = ["domingo","lunes","martes","miércoles","jueves","viernes","sábado"];
+const pad = n => String(n).padStart(2,"0");
+const key = d => `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const noon = d => new Date(d.getFullYear(), d.getMonth(), d.getDate(), 12);
+const idx  = d => Math.round((noon(d) - noon(INICIO)) / 864e5);
+const hoy  = noon(new Date());
+
+function lectura(d){
+  const i = idx(d);
+  if (i < 0 || i >= TOTAL_DIAS) return null;
+  const a = CAPS[2*i], b = CAPS[2*i+1];
+  if (!b) return `${a[0]} ${a[1]}`;
+  return a[0] === b[0] ? `${a[0]} ${a[1]} y ${b[1]}` : `${a[0]} ${a[1]} · ${b[0]} ${b[1]}`;
+}
+const fechaLarga = d => `${DIAS[d.getDay()]} ${d.getDate()} de ${MESES[d.getMonth()]}`;
+
+let mesVista = new Date(hoy.getFullYear(), hoy.getMonth(), 1);
+let sel = hoy;
+
+function toggle(d){
+  if (idx(d) < 0 || noon(d) > hoy) return;
+  const k = key(d);
+  if (leidos[k]) delete leidos[k]; else leidos[k] = true;
+  save(); render();
+}
+
+function render(){
+  /* Hoy */
+  const r = lectura(hoy);
+  document.getElementById("todayLbl").textContent = "Hoy · " + fechaLarga(hoy);
+  document.getElementById("todayRef").textContent = r || "¡Terminaste la Biblia!";
+  const book = r ? CAPS[2*idx(hoy)][0] : "";
+  const lib = LIBROS.find(x => x[0] === book);
+  document.getElementById("todaySub").textContent = lib ? `${book} tiene ${lib[1]} capítulos` : "";
+  const td = document.getElementById("todayDot");
+  td.className = "dot" + (leidos[key(hoy)] ? " done" : "");
+  td.textContent = leidos[key(hoy)] ? "✓" : "";
+  td.onclick = () => toggle(hoy);
+
+  /* Stats */
+  const nd = Object.keys(leidos).length;
+  const nc = Math.min(nd*2, CAPS.length);
+  document.getElementById("stDays").textContent = nd;
+  document.getElementById("stChap").textContent = nc;
+  document.getElementById("stBar").style.width = (nc/CAPS.length*100) + "%";
+
+  /* Calendario */
+  document.getElementById("month").textContent = `${MESES[mesVista.getMonth()]} ${mesVista.getFullYear()}`;
+  const g = document.getElementById("grid");
+  g.innerHTML = ["L","M","M","J","V","S","D"].map(x => `<div class="wd">${x}</div>`).join("");
+  const offset = (mesVista.getDay() + 6) % 7;
+  for (let i=0;i<offset;i++) g.insertAdjacentHTML("beforeend","<div></div>");
+  const nDias = new Date(mesVista.getFullYear(), mesVista.getMonth()+1, 0).getDate();
+  for (let n=1;n<=nDias;n++){
+    const d = new Date(mesVista.getFullYear(), mesVista.getMonth(), n, 12);
+    const el = document.createElement("div");
+    let c = "d";
+    if (!lectura(d)) c += " out";
+    else if (leidos[key(d)]) c += " read";
+    else if (d < hoy) c += " pend";
+    if (key(d) === key(hoy)) c += " now";
+    if (key(d) === key(sel)) c += " sel";
+    el.className = c; el.textContent = n;
+    if (lectura(d)) el.onclick = () => { sel = d; render(); };
+    g.appendChild(el);
+  }
+
+  /* Día elegido */
+  const p = document.getElementById("pick");
+  const rs = lectura(sel);
+  if (!rs) { p.innerHTML = `<div class="when">Tocá un día para ver su lectura.</div>`; }
+  else {
+    const fut = noon(sel) > hoy;
+    const done = !!leidos[key(sel)];
+    p.innerHTML = `<div class="grow"><div class="when">${fechaLarga(sel)}${fut ? " · próximamente" : done ? " · leído" : key(sel)===key(hoy) ? " · hoy" : " · pendiente"}</div><div class="what">${rs}</div></div>` +
+      (fut ? "" : `<button class="dot${done ? " done" : ""}" aria-label="Marcar">${done ? "✓" : ""}</button>`);
+    const b = p.querySelector("button"); if (b) b.onclick = () => toggle(sel);
+  }
+
+  /* Pendientes */
+  const pend = [];
+  for (let d = noon(INICIO); d < hoy; d = new Date(d.getTime() + 864e5)) if (!leidos[key(d)]) pend.push(new Date(d));
+  const pe = document.getElementById("pending");
+  pe.innerHTML = pend.length ? "" : `<div class="empty">Estás al día.</div>`;
+  pend.forEach(d => {
+    const row = document.createElement("div");
+    row.className = "prow";
+    row.innerHTML = `<button class="dot" aria-label="Marcar leído"></button><div class="grow"><div class="when" style="font-size:12px;color:var(--muted)">${fechaLarga(d)}</div><div>${lectura(d)}</div></div>`;
+    row.querySelector("button").onclick = () => toggle(d);
+    pe.appendChild(row);
+  });
+}
+
+document.getElementById("prev").onclick = () => { mesVista = new Date(mesVista.getFullYear(), mesVista.getMonth()-1, 1); render(); };
+document.getElementById("next").onclick = () => { mesVista = new Date(mesVista.getFullYear(), mesVista.getMonth()+1, 1); render(); };
+
+/* Preguntas */
+function renderQA(){
+  const list = document.getElementById("qaList");
+  let lastDay = "";
+  list.innerHTML = "";
+  PREGUNTAS.forEach(x => {
+    const [f, h] = x.fecha.split("T");
+    const [y, m, d] = f.split("-").map(Number);
+    const dt = new Date(y, m-1, d);
+    const dia = fechaLarga(dt);
+    if (dia !== lastDay){ list.insertAdjacentHTML("beforeend", `<div class="qday">${dia}</div>`); lastDay = dia; }
+    list.insertAdjacentHTML("beforeend", `
+      <article class="qa">
+        <div class="meta"><span class="ref">${x.ref}</span><span>${pad(d)}/${pad(m)}/${y} · ${h} hs</span></div>
+        <h3>${x.q}</h3>
+        <div class="ans">${x.a}</div>
+      </article>`);
+  });
+}
+
+/* Pestañas */
+document.querySelectorAll(".tab").forEach(t => t.onclick = () => {
+  document.querySelectorAll(".tab").forEach(x => x.classList.toggle("on", x === t));
+  document.querySelectorAll(".view").forEach(v => v.classList.toggle("on", v.id === t.dataset.v));
+  document.getElementById("title").textContent = t.dataset.t;
+  window.scrollTo(0,0);
+});
+
+render();
+renderQA();
+</script>
+</body>
+</html>
