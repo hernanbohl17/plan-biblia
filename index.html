@@ -77,10 +77,16 @@
 
   .qday{font-size:12px;text-transform:uppercase;letter-spacing:.1em;color:var(--gold);font-weight:600;margin:22px 4px 8px}
   .qday:first-child{margin-top:4px}
-  .qa{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin-bottom:12px}
+  .qa{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin-bottom:10px}
+  .qa summary{list-style:none;cursor:pointer}
+  .qa summary::-webkit-details-marker{display:none}
+  .qa h3{margin:0 0 6px;font-size:16px;line-height:1.35}
+  .prev{font-family:Georgia,"Times New Roman",serif;font-size:15px;color:var(--muted);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .more{font-size:12px;color:var(--gold);font-weight:600;margin-top:6px}
+  .qa[open] .prev,.qa[open] .more{display:none}
+  .qa[open]{border-color:var(--gold)}
   .meta{display:flex;justify-content:space-between;gap:8px;font-size:12px;color:var(--muted);margin-bottom:6px}
   .meta .ref{color:var(--brown);font-weight:600}
-  .qa h3{margin:0 0 10px;font-size:17px;line-height:1.35}
   .ans{font-family:Georgia,"Times New Roman",serif;font-size:16.5px;line-height:1.65;border-top:1px solid var(--line);padding-top:10px}
   .ans p{margin:0 0 10px}
   .ans ul,.ans ol{margin:0 0 10px;padding-left:22px}
@@ -175,20 +181,6 @@ const PREGUNTAS = [
 <p>No hace falta leer nada antes. Un capítulo o dos por día, sin apuro, y si algo no se entiende, anotalo y seguí.</p>`
 },
 {
-  fecha: "2026-11-27T14:18",
-  ref: "Cómo ubicarse",
-  q: "¿Ahí se encuentran los capítulos que me dijiste? ¿Los números 1, 2, 3, 4?",
-  a: `
-<p>Los números grandes son <b>capítulos</b>, pero en la foto estabas en <b>Mateo</b>, no en Marcos. Arriba de cada página dice en qué libro estás.</p>
-<ul>
-<li><b>Números grandes:</b> capítulos.</li>
-<li><b>Números chiquitos dentro del texto:</b> versículos.</li>
-<li><b>Número de arriba al centro:</b> la página.</li>
-</ul>
-<p>Mateo es el primer libro del Nuevo Testamento y <b>Marcos viene justo después</b>. Pasá hojas hasta que el título de arriba diga "MARCOS" y busques el número grande 1.</p>
-<p>Si lo que leíste te sonó parecido (Juan el Bautista, el bautismo de Jesús), no es casualidad: Mateo, Marcos, Lucas y Juan cuentan la misma historia, cada uno a su manera.</p>`
-},
-{
   fecha: "2026-11-27T14:28",
   ref: "Marcos 1:12-13",
   q: "\"El Espíritu lo impulsó a ir al desierto, donde Jesús fue tentado por Satanás durante cuarenta días.\" ¿Por qué va donde el Espíritu le dice y aparece Satanás?",
@@ -280,6 +272,71 @@ const PREGUNTAS = [
 <p><b>Qué sería:</b> no es decir una mala palabra contra Dios ni enojarse con él. Es ver la obra de Dios bien clara y <b>llamarla malvada a propósito</b>; cerrarse por completo y rechazar a Dios de forma consciente y sostenida.</p>
 <p><b>Por qué no se perdona:</b> no es que Dios tenga un límite. El versículo 28 dice que <b>todo</b> lo demás se perdona. El problema es que esa persona <b>rechaza al único que puede perdonarla</b>, como alguien que se ahoga y empuja el salvavidas una y otra vez.</p>
 <p>Lo que suelen decir pastores y sacerdotes: si te preocupa haberlo cometido, casi seguro que <b>no lo cometiste</b>. Que te importe es señal de que tu corazón no está cerrado a Dios.</p>`
+},
+{
+  fecha: "2026-12-02T18:26",
+  ref: "Marcos 7:21",
+  q: "¿A qué se refiere con \"inmoralidad sexual\"?",
+  a: `
+<p>En el texto original en griego la palabra es <i>porneia</i>. En la Biblia se refiere a <b>las relaciones sexuales fuera del matrimonio</b> entre un hombre y una mujer: el adulterio (engañar a tu pareja estando casado), las relaciones antes de casarse, la prostitución y otras prácticas que la ley judía prohibía.</p>
+<p><b>El contexto de Marcos 7:</b> los religiosos criticaban a los discípulos por comer sin lavarse las manos según sus tradiciones. Jesús responde que lo que ensucia a una persona <b>no es lo que entra por la boca, sino lo que sale del corazón</b>, y da una lista: malos pensamientos, inmoralidad sexual, robo, asesinato, avaricia, engaño, envidia, orgullo, entre otras.</p>
+<p>La idea central no es hacer una lista de reglas, sino que <b>el problema empieza adentro</b>: en las intenciones y los deseos, antes que en los actos.</p>
+<p>Hoy las iglesias aplican este tema con distintos grados de rigidez, y fuera del ámbito religioso hay muchas otras miradas sobre la sexualidad. Para leer la Biblia, alcanza con saber qué quería decir esa palabra para sus autores.</p>`
+},
+{
+  fecha: "2026-12-02T18:26",
+  ref: "Judíos y evangélicos",
+  q: "¿Por qué Jesús habla siempre de los judíos? ¿Qué diferencia tiene ser evangélico?",
+  a: `
+<p><b>Jesús era judío.</b> Nació en Israel, en una familia judía; sus discípulos eran judíos, iba a la sinagoga y leía las Escrituras judías, que son lo que hoy llamamos Antiguo Testamento. Todo pasa dentro del pueblo judío.</p>
+<p>Según la Biblia, Dios había hecho promesas a ese pueblo desde Abraham (lo vas a leer en Génesis 12), y Jesús viene como el Mesías que esas promesas anunciaban. Por eso empieza por ellos.</p>
+<p>Un detalle: sobre todo en Juan, cuando dice "los judíos" muchas veces se refiere a <b>las autoridades religiosas</b> que se oponían a Jesús, no a todo el pueblo.</p>
+<p>Después, en <b>Hechos</b>, el mensaje se abre a los que no son judíos. Es uno de los grandes giros de la Biblia.</p>
+<p><b>Las grandes ramas:</b></p>
+<ul>
+<li><b>Judaísmo:</b> la religión de Israel. No acepta a Jesús como el Mesías y sigue solo la Biblia hebrea, el Antiguo Testamento.</li>
+<li><b>Cristianismo:</b> los que siguen a Jesús. Tiene tres grandes ramas: <b>católicos</b>, <b>ortodoxos</b> y <b>protestantes</b>.</li>
+<li><b>Evangélicos:</b> son parte de los protestantes, que se separaron de la Iglesia católica en el siglo XVI, a partir de Martín Lutero (1517).</li>
+</ul>
+<p><b>Diferencias principales entre evangélicos y católicos:</b></p>
+<ul>
+<li>Para los evangélicos la autoridad es <b>solo la Biblia</b>; los católicos suman la tradición de la Iglesia y el Papa.</li>
+<li>La Biblia evangélica tiene 66 libros; la católica, 73.</li>
+<li>Los evangélicos no rezan a la Virgen ni a los santos; se dirigen directamente a Dios.</li>
+<li>Los evangélicos ponen el acento en que la salvación viene <b>solo por la fe</b> en Jesús; los católicos también le dan peso a los sacramentos (bautismo, comunión, confesión).</li>
+</ul>
+<p>En lo central coinciden: Jesús, su muerte y su resurrección. Tu Biblia NTV es de tradición evangélica, pero sirve para leer la historia sin importar la iglesia.</p>`
+},
+{
+  fecha: "2026-12-02T18:26",
+  ref: "El Antiguo Testamento",
+  q: "Si esto es el Nuevo Testamento, ¿cómo hizo el hombre para escribir el Antiguo Testamento y de dónde viene esa información?",
+  a: `
+<p>El Antiguo Testamento es <b>anterior a Jesús</b>: ya existía en su época, y Jesús lo leía y lo citaba (por ejemplo, en el desierto responde con frases de Deuteronomio).</p>
+<p><b>Cómo se formó:</b></p>
+<ol>
+<li><b>Primero se contaba de boca en boca.</b> Muchas historias, como las de Abraham, se transmitieron de padres a hijos durante generaciones antes de escribirse.</li>
+<li><b>Después se fue escribiendo</b> durante unos 1000 años, más o menos entre el 1200 y el 400 antes de Cristo, por muchos autores: escribas, sacerdotes, profetas y sus discípulos, poetas.</li>
+<li><b>Usaron distintas fuentes:</b> crónicas de los reyes, leyes, canciones, oraciones y los mensajes de los profetas que sus seguidores anotaban.</li>
+<li><b>Se escribía en rollos</b> de cuero o papiro, en hebreo (y algunas partes en arameo), y se copiaba a mano con mucho cuidado.</li>
+</ol>
+<p><b>¿Quién lo escribió?</b> La tradición dice que Moisés escribió los primeros cinco libros, David muchos Salmos y Salomón los Proverbios. La mayoría de los historiadores cree que muchos libros se armaron juntando textos de distintas épocas y autores.</p>
+<p><b>Un dato interesante:</b> en 1947 se encontraron en cuevas cerca del Mar Muerto los <b>Rollos del Mar Muerto</b>, copias de más de 2000 años. Al compararlos con las Biblias actuales, el texto es casi igual: se copió con mucha fidelidad.</p>
+<p>Para los creyentes, detrás de todo ese proceso humano está Dios inspirando a quienes escribieron. El <b>Nuevo Testamento</b> se escribió después de Jesús, más o menos entre el año 50 y el 100.</p>`
+},
+{
+  fecha: "2026-12-02T18:26",
+  ref: "Marcos 1:44-45 · 5:19",
+  q: "Cuando sana, ¿por qué le pide a la gente que no cuente nada, sabiendo que lo van a contar igual?",
+  a: `
+<p>Es el mismo <b>"secreto mesiánico"</b> de la pregunta del 1 de diciembre, pero con algunas razones más:</p>
+<ol>
+<li><b>No quería ser famoso como hacedor de milagros.</b> La gente venía por el espectáculo y no por el mensaje. En Marcos 1:38 dice que vino a <b>predicar</b>.</li>
+<li><b>La fama le complicaba la misión.</b> Mirá Marcos 1:45: el leproso curado contó todo, y Jesús ya no podía entrar a los pueblos porque lo rodeaban multitudes.</li>
+<li><b>Evitaba que lo quisieran hacer rey</b> o líder político contra los romanos.</li>
+</ol>
+<p><b>¿Por qué pedirlo si igual lo iban a contar?</b> Jesús no da por hecho que van a desobedecer: les pide algo y cada uno elige. Además, Marcos lo cuenta así a propósito, con cierta ironía: <b>cuanto más intenta Jesús ocultarse, más se corre la voz</b>. La idea es que no se puede esconder quién es.</p>
+<p><b>Fijate en el contraste de Marcos 5:19</b>, que leíste ayer: al hombre liberado de los demonios en Gerasa le dice lo contrario, "andá y contá lo que Dios hizo por vos". Gerasa era una zona de no judíos, donde no había peligro de que lo quisieran hacer rey. Ahí sí le convenía que se supiera.</p>`
 },
 ];
 
@@ -408,12 +465,18 @@ function renderQA(){
     const dt = new Date(y, m-1, d);
     const dia = fechaLarga(dt);
     if (dia !== lastDay){ list.insertAdjacentHTML("beforeend", `<div class="qday">${dia}</div>`); lastDay = dia; }
+    const tmp = document.createElement("div"); tmp.innerHTML = x.a;
+    const preview = tmp.textContent.replace(/\s+/g, " ").trim();
     list.insertAdjacentHTML("beforeend", `
-      <article class="qa">
-        <div class="meta"><span class="ref">${x.ref}</span><span>${pad(d)}/${pad(m)}/${y} · ${h} hs</span></div>
-        <h3>${x.q}</h3>
+      <details class="qa">
+        <summary>
+          <div class="meta"><span class="ref">${x.ref}</span><span>${pad(d)}/${pad(m)}/${y} · ${h} hs</span></div>
+          <h3>${x.q}</h3>
+          <div class="prev">${preview}</div>
+          <div class="more">Leer respuesta ›</div>
+        </summary>
         <div class="ans">${x.a}</div>
-      </article>`);
+      </details>`);
   });
 }
 
