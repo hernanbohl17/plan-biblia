@@ -140,7 +140,7 @@
     <h2>Mis últimas lecturas</h2>
     <div class="pending" id="pending"></div>
 
-    <p class="note">La app te muestra siempre los próximos 2 capítulos que te faltan, sin importar la fecha. Cuando los leas, tocá el círculo y pasa a los siguientes. Si marcaste algo por error, tocá el ✓ de tu última lectura para desmarcarla. En el calendario, los días en verde son los días en que leíste.</p>
+    <p class="note">Tu misión es un capítulo por día. La app te muestra siempre el próximo capítulo que te falta, sin importar la fecha. Cuando lo leas, tocá el círculo y pasa al siguiente. Si marcaste algo por error, tocá el ✓ de tu última lectura para desmarcarla. En el calendario, los días en verde son los días en que leíste.</p>
   </section>
 
   <!-- ===================== PREGUNTAS ===================== -->
@@ -379,6 +379,21 @@ const PREGUNTAS = [
 <p>Leyendo solo Marcos parece que todo pasa en un año, porque Marcos cuenta las cosas de forma muy rápida y menciona una sola Pascua, la de su muerte.</p>
 <p><b>Dato curioso:</b> por un error de cálculo hecho hace siglos al armar el calendario, Jesús en realidad nació unos años "antes de Cristo", más o menos entre el 6 y el 4 a.C.</p>`
 },
+{
+  fecha: "2026-12-26T17:00",
+  ref: "Juan 1:6-15",
+  q: "¿Quién era el Juan que aparece al principio del Evangelio de Juan? ¿Vivió en la época de Jesús? ¿Cómo sabía que venía alguien \"muy superior a mí, porque existía mucho antes que yo\"?",
+  a: `
+<p>Ojo, porque hay <b>dos Juanes distintos</b>:</p>
+<ul>
+<li><b>Juan el Bautista:</b> el que aparece en Juan 1 y dice esa frase.</li>
+<li><b>Juan el apóstol:</b> uno de los 12 discípulos, hijo de Zebedeo, a quien la tradición le atribuye este Evangelio. Dentro del libro se lo llama "el discípulo a quien Jesús amaba".</li>
+</ul>
+<p><b>Quién era Juan el Bautista:</b> sí, vivió en la misma época que Jesús. Era su <b>pariente</b> y nació unos seis meses antes. Su nacimiento está en Lucas 1, la página que tenías abierta: Zacarías y Elisabet son sus padres. Era un <b>profeta</b> que vivía en el desierto, predicaba que la gente se arrepintiera y bautizaba en el río Jordán. Su misión era <b>preparar el camino</b> para el Mesías.</p>
+<p><b>¿Cómo sabía que venía Jesús?</b> Según la Biblia, porque Dios se lo había revelado: los profetas del Antiguo Testamento anunciaban que antes del Mesías vendría un mensajero. Además, en Juan 1:33 dice que Dios le dio una señal para reconocerlo: vería al Espíritu bajar sobre él, y eso pasó en el bautismo.</p>
+<p><b>"Existía mucho antes que yo":</b> parece raro, porque Juan nació antes que Jesús. Pero el Evangelio de Juan arranca diciendo que Jesús es <b>"la Palabra"</b>, que ya existía "en el principio", antes de la creación (Juan 1:1). Entonces el Bautista dice: llega después que yo, pero en realidad existía desde siempre.</p>
+<p>Su final fue triste: el rey Herodes lo encarceló y lo mandó a decapitar. Lo leíste en Marcos 6.</p>`
+},
 ];
 
 /* ============================================================
@@ -389,18 +404,24 @@ const CAPS = [];
 LIBROS.forEach(([l,n]) => { for (let c=1;c<=n;c++) CAPS.push([l,c]); });
 const TOTAL_DIAS = Math.ceil(CAPS.length/2);
 
-const KEY = "miBiblia.lecturas.v2";   // { indiceDeLectura: "AAAA-MM-DD" }
+const KEY = "miBiblia.capitulos.v3";   // { indiceDeCapitulo: "AAAA-MM-DD" }
 const pad = n => String(n).padStart(2,"0");
 const key = d => `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
 let hechas = null;
 try { hechas = JSON.parse(localStorage.getItem(KEY)); } catch(e) {}
 if (!hechas) {
   hechas = {};
+  // Pasar lo marcado con el plan de 2 capítulos por día
+  let v2 = null;
+  try { v2 = JSON.parse(localStorage.getItem("miBiblia.lecturas.v2")); } catch(e) {}
+  if (v2) { Object.entries(v2).forEach(([i,k]) => { hechas[2*i] = k; hechas[2*i+1] = k; }); }
+  else {
   // Pasar lo marcado en la versión anterior (por fecha) a lecturas
   let viejo = null;
   try { viejo = JSON.parse(localStorage.getItem("miBiblia.leidos.v1")); } catch(e) {}
   if (!viejo) viejo = {"2026-11-29":true,"2026-11-30":true};
-  Object.keys(viejo).sort().forEach((k, i) => { hechas[i] = k; });
+  Object.keys(viejo).sort().forEach((k, i) => { hechas[2*i] = k; hechas[2*i+1] = k; });
+  }
 }
 function save(){ try { localStorage.setItem(KEY, JSON.stringify(hechas)); } catch(e) {} }
 
@@ -411,22 +432,22 @@ const fechaLarga = d => `${DIAS[d.getDay()]} ${d.getDate()} de ${MESES[d.getMont
 const desdeKey = k => { const [y,m,d] = k.split("-").map(Number); return new Date(y,m-1,d,12); };
 
 function lectura(i){
-  const a = CAPS[2*i], b = CAPS[2*i+1];
-  if (!a) return null;
-  if (!b) return `${a[0]} ${a[1]}`;
-  return a[0] === b[0] ? `${a[0]} ${a[1]} y ${b[1]}` : `${a[0]} ${a[1]} · ${b[0]} ${b[1]}`;
+  const a = CAPS[i];
+  return a ? `${a[0]} ${a[1]}` : null;
 }
-function siguiente(){ let i = 0; while (hechas[i] && i < TOTAL_DIAS) i++; return i; }
+function siguiente(){ let i = 0; while (hechas[i] && i < CAPS.length) i++; return i; }
 
 let mesVista = new Date(hoy.getFullYear(), hoy.getMonth(), 1);
 let sel = null;
 
+function porDiaCount(){ const o={}; Object.values(hechas).forEach(k=>o[k]=1); return o; }
+
 function render(){
   const i = siguiente();
   const r = lectura(i);
-  document.getElementById("todayLbl").textContent = "Te toca leer";
+  document.getElementById("todayLbl").textContent = "Misión de hoy";
   document.getElementById("todayRef").textContent = r || "¡Terminaste la Biblia!";
-  const lib = r ? LIBROS.find(x => x[0] === CAPS[2*i][0]) : null;
+  const lib = r ? LIBROS.find(x => x[0] === CAPS[i][0]) : null;
   document.getElementById("todaySub").textContent = lib ? `${lib[0]} tiene ${lib[1]} capítulos` : "";
   const td = document.getElementById("todayDot");
   td.className = "dot"; td.textContent = "";
@@ -434,9 +455,9 @@ function render(){
   td.onclick = () => { hechas[i] = key(new Date()); save(); render(); };
 
   const n = Object.keys(hechas).length;
-  const nc = Math.min(n*2, CAPS.length);
-  document.getElementById("stDays").textContent = n;
-  document.querySelector("#stDays + span").textContent = "lecturas hechas";
+  const nc = n;
+  document.getElementById("stDays").textContent = Object.keys(porDiaCount()).length;
+  document.querySelector("#stDays + span").textContent = "días de lectura";
   document.getElementById("stChap").textContent = nc;
   document.getElementById("stBar").style.width = (nc/CAPS.length*100) + "%";
 
