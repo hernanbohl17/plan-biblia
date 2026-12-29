@@ -94,6 +94,9 @@
   .ans p:last-child,.ans ul:last-child,.ans ol:last-child{margin-bottom:0}
   .ans b{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;font-size:15.5px}
 
+  .copy{display:block;width:100%;margin:22px 0 4px;padding:14px;border:0;border-radius:14px;background:var(--brown);color:#fff;font:inherit;font-weight:600;cursor:pointer}
+  .copied{text-align:center;font-size:13px;color:var(--green);min-height:18px}
+  @media (display-mode: standalone){ header{padding-top:max(56px, calc(16px + env(safe-area-inset-top)))} }
   .tabs{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);display:flex;padding-bottom:env(safe-area-inset-bottom);z-index:5}
   .tab{flex:1;background:none;border:0;padding:10px 0 8px;font:inherit;font-size:12px;color:var(--muted);cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px}
   .tab svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
@@ -141,6 +144,9 @@
     <div class="pending" id="pending"></div>
 
     <p class="note">Tu misión es un capítulo por día. La app te muestra siempre el próximo capítulo que te falta, sin importar la fecha. Cuando lo leas, tocá el círculo y pasa al siguiente. Si marcaste algo por error, tocá el ✓ de tu última lectura para desmarcarla. En el calendario, los días en verde son los días en que leíste.</p>
+
+    <button class="copy" id="copyBtn">Copiar mi estado para Claude</button>
+    <div class="copied" id="copied"></div>
   </section>
 
   <!-- ===================== PREGUNTAS ===================== -->
@@ -394,6 +400,47 @@ const PREGUNTAS = [
 <p><b>"Existía mucho antes que yo":</b> parece raro, porque Juan nació antes que Jesús. Pero el Evangelio de Juan arranca diciendo que Jesús es <b>"la Palabra"</b>, que ya existía "en el principio", antes de la creación (Juan 1:1). Entonces el Bautista dice: llega después que yo, pero en realidad existía desde siempre.</p>
 <p>Su final fue triste: el rey Herodes lo encarceló y lo mandó a decapitar. Lo leíste en Marcos 6.</p>`
 },
+{
+  fecha: "2026-12-29T00:15",
+  ref: "Juan 1 · Profetas",
+  q: "Juan el Bautista anunció que venía alguien muy superior antes de que Jesús se diera a conocer, como si Dios le hubiera dado esa información. En estos 2000 años, ¿hubo alguien de quien se pueda afirmar con certeza que tuvo un don parecido, aunque sea mínimo? ¿O no hubo nadie más después de ellos?",
+  a: `
+<p><b>Con certeza, nadie se puede comprobar.</b> Que alguien reciba mensajes de Dios no es algo que se pueda verificar históricamente; depende de la fe de cada uno. Lo que sí se puede contar es qué dice la Biblia y qué creen las distintas tradiciones.</p>
+<p><b>Lo que dice la Biblia:</b></p>
+<ul>
+<li>Jesús presenta a Juan como el <b>último de los profetas antiguos</b>: "la ley y los profetas llegaron hasta Juan" (Lucas 16:16).</li>
+<li>Pero en <b>Hechos</b> siguen apareciendo profetas en las primeras iglesias, como <b>Agabo</b>, que anuncia una gran hambruna y el arresto de Pablo (Hechos 11 y 21), y las cuatro hijas de Felipe. Los vas a leer más adelante.</li>
+<li>También advierte muchas veces sobre los <b>falsos profetas</b>: en Marcos 13:22, que ya leíste, Jesús dice que van a aparecer muchos haciendo señales para engañar.</li>
+</ul>
+<p><b>Lo que creen las iglesias hoy:</b></p>
+<ul>
+<li><b>Muchos evangélicos tradicionales</b> creen que ese tipo de dones terminó con los apóstoles, cuando la Biblia quedó completa.</li>
+<li><b>Los pentecostales y carismáticos</b> creen que el don de profecía sigue vigente hoy.</li>
+<li><b>La Iglesia católica</b> reconoce a algunos santos que tuvieron visiones o revelaciones, pero aclara que nadie está obligado a creer en ellas y que no agregan nada nuevo a la Biblia.</li>
+<li>Fuera del cristianismo, el <b>islam</b> considera a Mahoma un profeta, y el <b>judaísmo</b> cree que la época de los profetas terminó siglos antes de Jesús.</li>
+</ul>
+<p>En resumen: muchas personas dijeron tener ese don, algunas fueron aceptadas por ciertas iglesias y muchas resultaron falsas, pero ninguna se puede probar como se prueba un hecho histórico.</p>`
+},
+{
+  fecha: "2026-12-29T00:15",
+  ref: "Juan 2:13-22",
+  q: "¿Qué significa \"el celo por la casa de Dios me consumirá\"? ¿Y por qué Jesús echó a los comerciantes del templo tirándoles todo, en vez de hablar con ellos primero?",
+  a: `
+<p><b>La frase</b> es del <b>Salmo 69:9</b>. "Celo" acá no es celos de pareja: es una <b>pasión muy intensa</b>, un amor que quema por dentro. "Me consumirá" quiere decir que esa pasión lo domina, como un fuego. Cuando los discípulos vieron la reacción de Jesús, se acordaron de ese salmo: entendieron que lo hacía por amor a Dios y a su casa.</p>
+<p><b>¿Qué estaba pasando en el templo?</b></p>
+<ul>
+<li>Los comerciantes vendían animales para los sacrificios y cambiaban monedas, muchas veces con abusos en los precios.</li>
+<li>Lo hacían en el <b>patio de los gentiles</b>, el único lugar donde podían rezar los que no eran judíos. Ese espacio de oración se había convertido en un mercado ruidoso.</li>
+<li>En Marcos 11, que ya leíste, Jesús lo dice claro: "mi templo será casa de oración para todas las naciones, pero ustedes lo convirtieron en cueva de ladrones".</li>
+</ul>
+<p><b>¿Por qué no preguntó primero?</b></p>
+<ol>
+<li><b>No había nada que averiguar.</b> Era algo público, que pasaba todos los días a la vista de todos, incluso de las autoridades.</li>
+<li><b>Es un gesto de profeta.</b> En el Antiguo Testamento los profetas hacían acciones fuertes y simbólicas para que el mensaje se entendiera, y Jesús hace lo mismo.</li>
+<li><b>Lo hace con autoridad.</b> Llama al templo "la casa de mi Padre": actúa como el dueño de casa, no como un visitante que pide permiso.</li>
+</ol>
+<p>No es un ataque de furia sin control: no dice que lastimara a nadie, y es un enojo contra la injusticia, no contra las personas. Después las autoridades sí le piden explicaciones (2:18), y Jesús responde con algo misterioso: "destruyan este templo y en tres días lo levantaré". Hablaba de su cuerpo y de su resurrección.</p>`
+},
 ];
 
 /* ============================================================
@@ -423,6 +470,9 @@ if (!hechas) {
   Object.keys(viejo).sort().forEach((k, i) => { hechas[2*i] = k; hechas[2*i+1] = k; });
   }
 }
+// Todo lo anterior a Juan 3 cuenta como leído en cualquier dispositivo
+const LEIDO_HASTA = 18;   // índice de Juan 3 en el plan
+for (let i = 0; i < LEIDO_HASTA; i++) if (hechas[i] === undefined) hechas[i] = "";
 function save(){ try { localStorage.setItem(KEY, JSON.stringify(hechas)); } catch(e) {} }
 
 const MESES = ["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
@@ -435,12 +485,40 @@ function lectura(i){
   const a = CAPS[i];
   return a ? `${a[0]} ${a[1]}` : null;
 }
-function siguiente(){ let i = 0; while (hechas[i] && i < CAPS.length) i++; return i; }
+function siguiente(){ let i = 0; while (hechas[i] !== undefined && i < CAPS.length) i++; return i; }
 
 let mesVista = new Date(hoy.getFullYear(), hoy.getMonth(), 1);
 let sel = null;
 
-function porDiaCount(){ const o={}; Object.values(hechas).forEach(k=>o[k]=1); return o; }
+function estadoTexto(){
+  const i = siguiente();
+  const porFecha = {};
+  Object.entries(hechas).forEach(([j,k]) => { if (k) (porFecha[k] = porFecha[k] || []).push(+j); });
+  const fechas = Object.keys(porFecha).sort();
+  const f = k => { const [y,m,d] = k.split("-"); return `${d}/${m}/${y}`; };
+  const lineas = fechas.map(k => `- ${f(k)}: ${porFecha[k].sort((a,b)=>a-b).map(lectura).join(", ")}`);
+  const ult = Object.keys(hechas).map(Number).sort((a,b)=>b-a)[0];
+  const fu = u => hechas[u] ? f(hechas[u]) : "antes de usar la app";
+  const preg = PREGUNTAS.map(p => `- ${p.fecha.replace("T"," ")} · ${p.ref}: ${p.q}`);
+  return [
+    "Hola Claude, este es el estado de mi app de lectura de la Biblia (plan-biblia, NTV, 1 capítulo por día).",
+    `Fecha de hoy: ${f(key(new Date()))}`,
+    `Misión actual (próximo capítulo a leer): ${lectura(i) || "terminé la Biblia"} — capítulo ${i+1} de ${CAPS.length} del plan`,
+    `Último capítulo marcado como leído: ${ult !== undefined ? lectura(ult) + " (" + fu(ult) + ")" : "ninguno"}`,
+    `Capítulos leídos: ${Object.keys(hechas).length}`,
+    "",
+    "Lo que leí, por día:",
+    "- Hasta Juan 2: leído (base del plan)",
+    ...(lineas.length ? lineas : ["- (nada marcado todavía)"]),
+    "",
+    `Preguntas guardadas en la app (${PREGUNTAS.length}):`,
+    ...preg,
+    "",
+    "Usá esto para saber por dónde voy. Cuando te haga preguntas nuevas, agregalas al index.html con fecha y hora, mejorando la redacción."
+  ].join("\n");
+}
+
+function porDiaCount(){ const o={}; Object.values(hechas).forEach(k=>{ if (k) o[k]=1; }); return o; }
 
 function render(){
   const i = siguiente();
@@ -463,7 +541,7 @@ function render(){
 
   // Días en que leyó
   const porDia = {};
-  Object.entries(hechas).forEach(([j,k]) => (porDia[k] = porDia[k] || []).push(+j));
+  Object.entries(hechas).forEach(([j,k]) => { if (k) (porDia[k] = porDia[k] || []).push(+j); });
 
   document.getElementById("month").textContent = `${MESES[mesVista.getMonth()]} ${mesVista.getFullYear()}`;
   const g = document.getElementById("grid");
@@ -492,7 +570,7 @@ function render(){
 
   // Últimas lecturas
   const pe = document.getElementById("pending");
-  const hechasOrd = Object.keys(hechas).map(Number).sort((a,b)=>b-a).slice(0,5);
+  const hechasOrd = Object.keys(hechas).filter(j => hechas[j]).map(Number).sort((a,b)=>b-a).slice(0,5);
   pe.innerHTML = hechasOrd.length ? "" : `<div class="empty">Todavía no marcaste ninguna lectura.</div>`;
   hechasOrd.forEach((j, pos) => {
     const row = document.createElement("div");
@@ -541,6 +619,17 @@ document.querySelectorAll(".tab").forEach(t => t.onclick = () => {
   document.getElementById("title").textContent = t.dataset.t;
   window.scrollTo(0,0);
 });
+
+document.getElementById("copyBtn").onclick = async () => {
+  const t = estadoTexto(), msg = document.getElementById("copied");
+  try { await navigator.clipboard.writeText(t); msg.textContent = "Copiado. Pegalo en el chat con Claude."; }
+  catch(e) {
+    const ta = document.createElement("textarea"); ta.value = t; document.body.appendChild(ta);
+    ta.select(); try { document.execCommand("copy"); msg.textContent = "Copiado. Pegalo en el chat con Claude."; } catch(_) { msg.textContent = "No se pudo copiar."; }
+    ta.remove();
+  }
+  setTimeout(() => msg.textContent = "", 4000);
+};
 
 render();
 renderQA();
